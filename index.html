@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampoPan — GitHub Pages Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            gh: {
+              bg: '#0d1117',
+              surface: '#161b22',
+              border: '#30363d',
+              text: '#e6edf3',
+              muted: '#8b949e',
+              accent: '#2f81f7',
+              green: '#238636',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-grid-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-dark {
+      background-image: radial-gradient(rgba(230, 237, 243, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-gh-bg dark:text-gh-text font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-gh-border bg-white/85 dark:bg-gh-bg/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shrink-0">
+          <i data-lucide="github" class="w-4.5 h-4.5"></i>
+        </span>
+        <span id="navBrand" class="truncate text-sm sm:text-base">campopan.github.io</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-gh-muted">
+        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openDeployBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="rocket" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Deploy</span>
+        </button>
+        <button id="openEditBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 dark:bg-gh-accent text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          <span>Customize</span>
+        </button>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-gh-border bg-white dark:bg-gh-bg px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-gh-text hover:text-blue-600">About</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-gh-text hover:text-blue-600">Projects</a>
+      <a href="#skills" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-gh-text hover:text-blue-600">Skills</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-gh-text hover:text-blue-600">Contact</a>
+      <button id="mobileDeployBtn" type="button" class="w-full text-left py-1.5 text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+        <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+        How to Deploy on GitHub Pages
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-gh-border bg-grid-light bg-grid-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+          <!-- Neutral Avatar Emblem -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border border-slate-200 dark:border-gh-border bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shrink-0">
+            <span id="heroInitials" class="text-3xl sm:text-4xl font-bold tracking-tight select-none">YN</span>
+          </div>
+
+          <div class="space-y-4 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="heroStatus">Available for collaboration</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-gh-muted font-mono">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span id="heroLocation">City, Country</span>
+              </span>
+            </div>
+
+            <div>
+              <h1 id="heroName" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Your Name
+              </h1>
+              <p id="heroRole" class="mt-2 text-lg sm:text-xl font-medium text-blue-600 dark:text-gh-accent">
+                Developer &bull; Designer &bull; Builder
+              </p>
+            </div>
+
+            <p id="heroBio" class="text-sm sm:text-base text-slate-600 dark:text-gh-muted leading-relaxed">
+              Short bio describing what you build, the technologies you enjoy working with, and what visitors can explore in your repositories. Click Customize above to swap in your real details and download your ready-to-host file.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-sm">
+                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                View Projects
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-gh-border bg-white dark:bg-gh-surface text-slate-800 dark:text-gh-text hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Contact Me
+              </a>
+              <button id="copyHandleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-gh-border bg-white/80 dark:bg-gh-surface text-slate-600 dark:text-gh-muted hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="handleLabel">@your-username</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="flex items-center gap-2 mb-6">
+        <i data-lucide="book-open" class="w-5 h-5 text-blue-600 dark:text-gh-accent"></i>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">About Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="md:col-span-2 rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-6 shadow-sm">
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-gh-muted pb-3 mb-4 border-b border-slate-100 dark:border-gh-border">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>README.md</span>
+          </div>
+          <p id="aboutText" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">Welcome to my GitHub Pages site. Use this section to share a quick introduction about your background, current focus, and the types of projects you like building.
+
+Everything in this starter template is self-contained inside a single HTML file so you can edit it directly or customize it right here in the browser, export it, and push it to your GitHub repository.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-gh-muted">Quick Profile</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
+                <i data-lucide="briefcase" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <span id="quickRole">Developer / Creator</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
+                <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <span id="quickLocation">City, Country</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
+                <i data-lucide="globe" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <span id="quickSite" class="font-mono text-xs truncate">your-username.github.io</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-gh-border text-xs text-slate-500 dark:text-gh-muted">
+            Ready to host free with <span class="font-semibold text-slate-700 dark:text-slate-300">GitHub Pages</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-200 dark:border-gh-border">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2">
+          <i data-lucide="layout-grid" class="w-5 h-5 text-blue-600 dark:text-gh-accent"></i>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Featured Projects</h2>
+          <span id="projectCount" class="ml-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">4</span>
+        </div>
+
+        <button id="addProjectBtn" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          Add Project
+        </button>
+      </div>
+
+      <!-- Filter + Search Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div id="filterTabs" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="All" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-900 dark:bg-gh-accent text-white">All</button>
+          <button type="button" data-filter="Web" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white dark:bg-gh-surface border border-slate-200 dark:border-gh-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Web</button>
+          <button type="button" data-filter="Tools" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white dark:bg-gh-surface border border-slate-200 dark:border-gh-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Tools</button>
+          <button type="button" data-filter="Open Source" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white dark:bg-gh-surface border border-slate-200 dark:border-gh-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Open Source</button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="projectSearch" type="text" placeholder="Filter projects..." class="w-full pl-9 pr-3 py-1.5 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface text-slate-900 dark:text-gh-text placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="projectsEmpty" class="hidden text-center py-12 rounded-xl border border-dashed border-slate-300 dark:border-gh-border bg-white/50 dark:bg-gh-surface/50">
+        <i data-lucide="folder-search" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
+        <p class="text-sm font-medium text-slate-600 dark:text-gh-muted">No matching projects found.</p>
+        <button id="resetFilterBtn" type="button" class="mt-3 text-xs font-semibold text-blue-600 dark:text-gh-accent hover:underline">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-200 dark:border-gh-border">
+      <div class="flex items-center gap-2 mb-6">
+        <i data-lucide="cpu" class="w-5 h-5 text-blue-600 dark:text-gh-accent"></i>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Skills &amp; Tech Stack</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="code-2" class="w-4 h-4 text-blue-600 dark:text-gh-accent"></i>
+            <h3 class="text-sm font-semibold">Languages</h3>
+          </div>
+          <div id="skillsLanguages" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="layers" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            <h3 class="text-sm font-semibold">Frameworks &amp; Web</h3>
+          </div>
+          <div id="skillsFrameworks" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="wrench" class="w-4 h-4 text-purple-600 dark:text-purple-400"></i>
+            <h3 class="text-sm font-semibold">Tools &amp; Platforms</h3>
+          </div>
+          <div id="skillsTools" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-200 dark:border-gh-border">
+      <div class="rounded-2xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-6 sm:p-10 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="text-2xl font-bold tracking-tight">Get in Touch</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-gh-muted">
+            Interested in collaborating on a project, contributing to open source, or just saying hello? Reach out through any channel below.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-gh-accent text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span id="contactEmailLabel">you@example.com</span>
+          </button>
+          <a id="githubProfileLink" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-gh-border bg-white dark:bg-gh-bg py-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-gh-muted">
+      <p>&copy; <span id="footerYear">2026</span> <span id="footerName">Your Name</span>. Built for GitHub Pages.</p>
+      <div class="flex items-center gap-4">
+        <button id="footerDeployBtn" type="button" class="hover:text-slate-900 dark:hover:text-white transition-colors">Deploy Guide</button>
+        <button id="exportHtmlBtn" type="button" class="inline-flex items-center gap-1 font-medium text-blue-600 dark:text-gh-accent hover:underline">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Download index.html
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customize Profile Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 modal-backdrop">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface shadow-2xl">
+      <div class="sticky top-0 flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface">
+        <h3 class="text-lg font-bold">Customize Your Site</h3>
+        <button id="closeEditBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="profileForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputName" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Full Name</label>
+            <input id="inputName" type="text" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+          <div>
+            <label for="inputUsername" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">GitHub Username</label>
+            <input id="inputUsername" type="text" placeholder="e.g. octocat" class="w-full px-3 py-2 rounded-lg text-sm font-mono border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputRole" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Role / Headline</label>
+            <input id="inputRole" type="text" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+          <div>
+            <label for="inputLocation" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Location</label>
+            <input id="inputLocation" type="text" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputEmail" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Email Address</label>
+            <input id="inputEmail" type="email" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+          <div>
+            <label for="inputStatus" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Availability Badge</label>
+            <input id="inputStatus" type="text" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+        </div>
+        <div>
+          <label for="inputBio" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Hero Bio</label>
+          <textarea id="inputBio" rows="3" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+        </div>
+        <div>
+          <label for="inputAbout" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">About / README Text</label>
+          <textarea id="inputAbout" rows="3" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+        </div>
+        <div class="pt-3 border-t border-slate-200 dark:border-gh-border flex flex-wrap items-center justify-between gap-3">
+          <button id="resetProfileBtn" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">Reset defaults</button>
+          <div class="flex items-center gap-2">
+            <button id="modalExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Download HTML</button>
+            <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-gh-accent text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / View Project Modal -->
+  <div id="addProjectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 modal-backdrop">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gh-border">
+        <h3 class="text-lg font-bold">Add a Project</h3>
+        <button id="closeAddProjectBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="addProjectForm" class="p-6 space-y-4">
+        <div>
+          <label for="projTitle" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Repository / Project Name</label>
+          <input id="projTitle" type="text" required placeholder="e.g. my-awesome-app" class="w-full px-3 py-2 rounded-lg text-sm font-mono border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+        </div>
+        <div>
+          <label for="projDesc" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Short Description</label>
+          <textarea id="projDesc" rows="2" required placeholder="What does this project do?" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="projCategory" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Category</label>
+            <select id="projCategory" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg">
+              <option value="Web">Web</option>
+              <option value="Tools">Tools</option>
+              <option value="Open Source">Open Source</option>
+            </select>
+          </div>
+          <div>
+            <label for="projLang" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Primary Language</label>
+            <input id="projLang" type="text" placeholder="TypeScript" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg" />
+          </div>
+        </div>
+        <div>
+          <label for="projUrl" class="block text-xs font-semibold mb-1 text-slate-600 dark:text-gh-muted">Repository URL (optional)</label>
+          <input id="projUrl" type="url" placeholder="https://github.com/username/repo" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="cancelAddProjectBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-gh-accent text-white hover:bg-slate-800 dark:hover:bg-blue-500">Add Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deploy Guide Modal -->
+  <div id="deployModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 modal-backdrop">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gh-border">
+        <div class="flex items-center gap-2">
+          <i data-lucide="rocket" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <h3 class="text-lg font-bold">Publish on GitHub Pages</h3>
+        </div>
+        <button id="closeDeployBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700 dark:text-slate-300">
+        <ol class="space-y-3 list-decimal list-inside">
+          <li>
+            <span class="font-semibold text-slate-900 dark:text-white">Create a public repository</span> named
+            <code id="deployRepoName" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">your-username.github.io</code> on GitHub.
+          </li>
+          <li>
+            <span class="font-semibold text-slate-900 dark:text-white">Download this customized file</span> using the button below and upload it as <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">index.html</code> to the repository's root folder.
+          </li>
+          <li>
+            <span class="font-semibold text-slate-900 dark:text-white">Enable GitHub Pages</span> under <span class="font-medium">Settings &rarr; Pages</span>, select the <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">main</code> branch, and save. Your site will go live at <code id="deployLiveUrl" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">https://your-username.github.io</code>.
+          </li>
+        </ol>
+        <div class="pt-3 border-t border-slate-200 dark:border-gh-border flex justify-end gap-2">
+          <button id="deployDownloadBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download index.html
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const DEFAULT_PROFILE = {
+      name: 'CampoPan',
+      username: 'campopan',
+      role: 'Developer • Designer • Builder',
+      location: 'City, Country',
+      email: 'you@example.com',
+      status: 'Available for collaboration',
+      bio: 'Short bio describing what you build, the technologies you enjoy working with, and what visitors can explore in your repositories. Click Customize above to swap in your real details and download your ready-to-host file.',
+      about: 'Welcome to my GitHub Pages site. Use this section to share a quick introduction about your background, current focus, and the types of projects you like building.\n\nEverything in this starter template is self-contained inside a single HTML file so you can edit it directly or customize it right here in the browser, export it, and push it to your GitHub repository.'
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'proj-1',
+        title: 'project-one',
+        description: 'A sample web application showcasing responsive design, clean architecture, and interactive UI components.',
+        category: 'Web',
+        language: 'JavaScript',
+        langColor: '#f1e05a',
+        tags: ['frontend', 'responsive'],
+        url: 'https://github.com/campopan/project-one'
+      },
+      {
+        id: 'proj-2',
+        title: 'cli-helper-tool',
+        description: 'A lightweight command-line utility that automates repetitive development workflows and file checks.',
+        category: 'Tools',
+        language: 'Python',
+        langColor: '#3572A5',
+        tags: ['cli', 'automation'],
+        url: 'https://github.com/campopan/cli-helper-tool'
+      },
+      {
+        id: 'proj-3',
+        title: 'open-ui-starter',
+        description: 'Minimal, accessible starter templates for static sites, documentation hubs, and personal portfolios.',
+        category: 'Open Source',
+        language: 'HTML',
+        langColor: '#e34c26',
+        tags: ['templates', 'mit-license'],
+        url: 'https://github.com/campopan/open-ui-starter'
+      },
+      {
+        id: 'proj-4',
+        title: 'api-notes-dashboard',
+        description: 'A clean workspace dashboard for organizing developer notes, bookmarks, and quick reference snippets.',
+        category: 'Web',
+        language: 'TypeScript',
+        langColor: '#3178c6',
+        tags: ['dashboard', 'web-app'],
+        url: 'https://github.com/campopan/api-notes-dashboard'
+      }
+    ];
+
+    const SKILLS = {
+      languages: ['JavaScript', 'TypeScript', 'Python', 'HTML5', 'CSS3', 'SQL'],
+      frameworks: ['React', 'Tailwind CSS', 'Node.js', 'Next.js', 'REST APIs'],
+      tools: ['Git & GitHub', 'GitHub Actions', 'GitHub Pages', 'VS Code', 'Linux / Bash']
+    };
+
+    const LANG_COLORS = {
+      javascript: '#f1e05a',
+      typescript: '#3178c6',
+      python: '#3572A5',
+      html: '#e34c26',
+      css: '#563d7c',
+      rust: '#dea584',
+      go: '#00ADD8',
+      java: '#b07219',
+      'c++': '#f34b7d',
+      shell: '#89e051'
+    };
+
+    let state = {
+      profile: { ...DEFAULT_PROFILE },
+      projects: [...DEFAULT_PROJECTS],
+      activeFilter: 'All',
+      searchQuery: ''
+    };
+
+    function loadState() {
+      try {
+        const savedProfile = localStorage.getItem('gh_site_profile');
+        if (savedProfile) state.profile = { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) };
+        const savedProjects = localStorage.getItem('gh_site_projects');
+        if (savedProjects) state.projects = JSON.parse(savedProjects);
+        const savedTheme = localStorage.getItem('gh_site_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('gh_site_profile', JSON.stringify(state.profile));
+        localStorage.setItem('gh_site_projects', JSON.stringify(state.projects));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function getInitials(name) {
+      const clean = (name || 'YN').trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderProfile() {
+      const p = state.profile;
+      const username = (p.username || 'your-username').replace(/^@/, '');
+      const site = `${username}.github.io`;
+      document.title = `${p.name || 'Portfolio'} — ${site}`;
+      document.getElementById('navBrand').textContent = site;
+      document.getElementById('heroInitials').textContent = getInitials(p.name);
+      document.getElementById('heroName').textContent = p.name;
+      document.getElementById('heroRole').textContent = p.role;
+      document.getElementById('heroLocation').textContent = p.location;
+      document.getElementById('heroStatus').textContent = p.status;
+      document.getElementById('heroBio').textContent = p.bio;
+      document.getElementById('handleLabel').textContent = `@${username}`;
+      document.getElementById('aboutText').textContent = p.about;
+      document.getElementById('quickRole').textContent = p.role;
+      document.getElementById('quickLocation').textContent = p.location;
+      document.getElementById('quickSite').textContent = site;
+      document.getElementById('contactEmailLabel').textContent = p.email;
+      document.getElementById('githubProfileLink').href = `https://github.com/${encodeURIComponent(username)}`;
+      document.getElementById('footerName').textContent = p.name;
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+      document.getElementById('deployRepoName').textContent = site;
+      document.getElementById('deployLiveUrl').textContent = `https://${site}`;
+    }
+
+    function renderSkills() {
+      const makeBadge = (s) =>
+        `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-gh-border">${escapeHtml(s)}</span>`;
+      document.getElementById('skillsLanguages').innerHTML = SKILLS.languages.map(makeBadge).join('');
+      document.getElementById('skillsFrameworks').innerHTML = SKILLS.frameworks.map(makeBadge).join('');
+      document.getElementById('skillsTools').innerHTML = SKILLS.tools.map(makeBadge).join('');
+    }
+
+    function renderProjects() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.projects.filter(p => {
+        const matchesCat = state.activeFilter === 'All' || p.category === state.activeFilter;
+        const matchesQ = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.language || '').toLowerCase().includes(q) ||
+          (p.tags || []).some(t => t.toLowerCase().includes(q));
+        return matchesCat && matchesQ;
+      });
+
+      document.getElementById('projectCount').textContent = filtered.length;
+      const grid = document.getElementById('projectsGrid');
+      const empty = document.getElementById('projectsEmpty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const tagsHtml = (p.tags || []).map(t =>
+          `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">${escapeHtml(t)}</span>`
+        ).join('');
+        const langColor = p.langColor || LANG_COLORS[(p.language || '').toLowerCase()] || '#64748b';
+        return `
+          <article class="group rounded-xl border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-surface p-5 flex flex-col justify-between gap-4 hover:border-blue-400 dark:hover:border-gh-accent transition-colors shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <i data-lucide="book-marked" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  <a href="${escapeHtml(p.url || '#projects')}" ${p.url ? 'target="_blank" rel="noopener noreferrer"' : ''} class="font-mono text-sm font-semibold text-blue-600 dark:text-gh-accent hover:underline truncate">${escapeHtml(p.title)}</a>
+                </div>
+                <button type="button" data-delete-id="${escapeHtml(p.id)}" title="Remove card" aria-label="Remove project" class="opacity-60 hover:opacity-100 p-1 rounded text-slate-400 hover:text-rose-500 transition-colors shrink-0">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-gh-muted leading-relaxed">${escapeHtml(p.description)}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-gh-border text-xs text-slate-500 dark:text-gh-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color:${escapeHtml(langColor)}"></span>
+                <span>${escapeHtml(p.language || 'Code')}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium">${escapeHtml(p.category)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-id');
+          state.projects = state.projects.filter(item => item.id !== id);
+          saveState();
+          renderProjects();
+          showToast('Project removed');
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function populateEditForm() {
+      const p = state.profile;
+      document.getElementById('inputName').value = p.name;
+      document.getElementById('inputUsername').value = p.username;
+      document.getElementById('inputRole').value = p.role;
+      document.getElementById('inputLocation').value = p.location;
+      document.getElementById('inputEmail').value = p.email;
+      document.getElementById('inputStatus').value = p.status;
+      document.getElementById('inputBio').value = p.bio;
+      document.getElementById('inputAbout').value = p.about;
+    }
+
+    function downloadCustomizedHtml() {
+      // Embed current state cleanly as the exported default values
+      const raw = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedProfile = JSON.stringify(state.profile, null, 2);
+      const serializedProjects = JSON.stringify(state.projects, null, 2);
+      const patched = raw
+        .replace(/const DEFAULT_PROFILE = \{[\s\S]*?\};/, `const DEFAULT_PROFILE = ${serializedProfile};`)
+        .replace(/const DEFAULT_PROJECTS = \[[\s\S]*?\];/, `const DEFAULT_PROJECTS = ${serializedProjects};`);
+      const blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html');
+    }
+
+    function wireEvents() {
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('gh_site_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Filter tabs
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeFilter = tab.getAttribute('data-filter');
+          document.querySelectorAll('.filter-tab').forEach(t => {
+            const active = t === tab;
+            t.className = active
+              ? 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-900 dark:bg-gh-accent text-white'
+              : 'filter-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white dark:bg-gh-surface border border-slate-200 dark:border-gh-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+          });
+          renderProjects();
+        });
+      });
+
+      // Search input
+      document.getElementById('projectSearch').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        state.activeFilter = 'All';
+        state.searchQuery = '';
+        document.getElementById('projectSearch').value = '';
+        document.querySelector('.filter-tab[data-filter="All"]').click();
+      });
+
+      // Copy buttons
+      document.getElementById('copyHandleBtn').addEventListener('click', () => {
+        const username = (state.profile.username || 'your-username').replace(/^@/, '');
+        copyText(`https://github.com/${username}`, 'GitHub URL copied');
+      });
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText(state.profile.email, 'Email address copied');
+      });
+
+      // Edit Profile Modal
+      document.getElementById('openEditBtn').addEventListener('click', () => {
+        populateEditForm();
+        openModal('editModal');
+      });
+      document.getElementById('closeEditBtn').addEventListener('click', () => closeModal('editModal'));
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile = {
+          name: document.getElementById('inputName').value.trim() || DEFAULT_PROFILE.name,
+          username: document.getElementById('inputUsername').value.trim().replace(/^@/, '') || DEFAULT_PROFILE.username,
+          role: document.getElementById('inputRole').value.trim() || DEFAULT_PROFILE.role,
+          location: document.getElementById('inputLocation').value.trim() || DEFAULT_PROFILE.location,
+          email: document.getElementById('inputEmail').value.trim() || DEFAULT_PROFILE.email,
+          status: document.getElementById('inputStatus').value.trim() || DEFAULT_PROFILE.status,
+          bio: document.getElementById('inputBio').value.trim() || DEFAULT_PROFILE.bio,
+          about: document.getElementById('inputAbout').value.trim() || DEFAULT_PROFILE.about
+        };
+        saveState();
+        renderProfile();
+        closeModal('editModal');
+        showToast('Profile updated');
+      });
+      document.getElementById('resetProfileBtn').addEventListener('click', () => {
+        state.profile = { ...DEFAULT_PROFILE };
+        state.projects = [...DEFAULT_PROJECTS];
+        saveState();
+        renderProfile();
+        renderProjects();
+        populateEditForm();
+        showToast('Reset to starter defaults');
+      });
+
+      // Add Project Modal
+      document.getElementById('addProjectBtn').addEventListener('click', () => openModal('addProjectModal'));
+      document.getElementById('closeAddProjectBtn').addEventListener('click', () => closeModal('addProjectModal'));
+      document.getElementById('cancelAddProjectBtn').addEventListener('click', () => closeModal('addProjectModal'));
+      document.getElementById('addProjectForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('projTitle').value.trim();
+        const description = document.getElementById('projDesc').value.trim();
+        const category = document.getElementById('projCategory').value;
+        const language = document.getElementById('projLang').value.trim() || 'Code';
+        const url = document.getElementById('projUrl').value.trim() || `https://github.com/${(state.profile.username || 'your-username').replace(/^@/, '')}/${encodeURIComponent(title)}`;
+        state.projects.unshift({
+          id: 'proj-' + Date.now(),
+          title,
+          description,
+          category,
+          language,
+          langColor: LANG_COLORS[language.toLowerCase()] || '#64748b',
+          tags: [category.toLowerCase().replace(/\s+/g, '-')],
+          url
+        });
+        saveState();
+        renderProjects();
+        e.target.reset();
+        closeModal('addProjectModal');
+        showToast('Project added');
+      });
+
+      // Deploy Modal
+      document.getElementById('openDeployBtn').addEventListener('click', () => openModal('deployModal'));
+      document.getElementById('mobileDeployBtn').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openModal('deployModal');
+      });
+      document.getElementById('footerDeployBtn').addEventListener('click', () => openModal('deployModal'));
+      document.getElementById('closeDeployBtn').addEventListener('click', () => closeModal('deployModal'));
+
+      // Export buttons
+      document.getElementById('exportHtmlBtn').addEventListener('click', downloadCustomizedHtml);
+      document.getElementById('modalExportBtn').addEventListener('click', downloadCustomizedHtml);
+      document.getElementById('deployDownloadBtn').addEventListener('click', downloadCustomizedHtml);
+
+      // Backdrop clicks to close modals
+      ['editModal', 'addProjectModal', 'deployModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['editModal', 'addProjectModal', 'deployModal'].forEach(closeModal);
+        }
+      });
+    }
+
+    // Initialize
+    loadState();
+    renderProfile();
+    renderSkills();
+    renderProjects();
+    wireEvents();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
